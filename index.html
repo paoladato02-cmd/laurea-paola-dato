@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Laurea Paola Dato – 3 Luglio 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Cinzel:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <div class="olive-left"></div>
+    <div class="olive-right"></div>
+    <div class="hero-content">
+      <p class="dottssa">Dott.ssa</p>
+      <h1 class="nome">Paola Dato</h1>
+      <div class="divider"><span class="diamond">✦</span></div>
+      <p class="titolo-laurea">LAUREA IN MANAGEMENT</p>
+      <div class="divider"><span class="diamond">✦</span></div>
+      <p class="sottotitolo-italic">Ho il piacere di invitarti<br />a festeggiare con me</p>
+      <div class="event-info">
+        <p class="luogo-nome">Hotel Plaza</p>
+        <p class="luogo-indirizzo">Viale Ruggero di Lauria, 43 – 95100 Catania</p>
+        <p class="data">3 Luglio 2026 &bull; ore 19:30</p>
+      </div>
+      <div class="cap-img">
+        <img src="invito.webp" alt="Tocco di laurea" class="cap-decoration" />
+      </div>
+    </div>
+  </section>
+
+  <!-- NAVIGAZIONE SEZIONI -->
+  <nav class="section-nav">
+    <button class="nav-btn active" onclick="showSection('rsvp')">RSVP</button>
+    <button class="nav-btn" onclick="showSection('foto')">Foto</button>
+    <button class="nav-btn" onclick="showSection('regalo')">Lista Regalo</button>
+  </nav>
+
+  <!-- SEZIONE RSVP -->
+  <section id="section-rsvp" class="content-section active">
+    <div class="card">
+      <h2 class="section-title">Conferma la tua presenza</h2>
+      <p class="section-subtitle">Facci sapere se sarai con noi per festeggiare questo giorno speciale.</p>
+
+      <form id="rsvpForm" class="rsvp-form">
+        <div class="form-group">
+          <label for="nome">Nome *</label>
+          <input type="text" id="nome" name="nome" placeholder="Il tuo nome" required />
+        </div>
+        <div class="form-group">
+          <label for="cognome">Cognome *</label>
+          <input type="text" id="cognome" name="cognome" placeholder="Il tuo cognome" required />
+        </div>
+
+        <div class="form-group">
+          <label>Partecipi alla serata? *</label>
+          <div class="radio-group">
+            <label class="radio-label">
+              <input type="radio" name="partecipa" value="si" onchange="togglePartecipanti()" required />
+              <span>Sì, ci sarò!</span>
+            </label>
+            <label class="radio-label">
+              <input type="radio" name="partecipa" value="no" onchange="togglePartecipanti()" />
+              <span>Mi dispiace, non posso</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-group" id="numPartecipantiGroup" style="display:none;">
+          <label for="numPartecipanti">Numero di partecipanti (incluso te) *</label>
+          <select id="numPartecipanti" name="numPartecipanti" onchange="toggleAccompagnatori()">
+            <option value="">Seleziona...</option>
+            <option value="1">1 (solo io)</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+          </select>
+        </div>
+
+        <div id="accompagnatoriGroup" style="display:none;">
+          <div class="form-group">
+            <label>Nome degli accompagnatori</label>
+            <div id="accompagnatoriInputs"></div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="messaggio">Un messaggio per Paola (opzionale)</label>
+          <textarea id="messaggio" name="messaggio" placeholder="Scrivi un pensiero..." rows="3"></textarea>
+        </div>
+
+        <button type="submit" class="btn-primary">Invia conferma</button>
+      </form>
+
+      <div id="rsvpSuccess" class="success-message" style="display:none;">
+        <div class="success-icon">🎓</div>
+        <h3>Grazie per aver risposto!</h3>
+        <p id="rsvpSuccessMsg"></p>
+      </div>
+    </div>
+
+    <!-- Lista partecipanti -->
+    <div class="card" id="listaPartecipantiCard">
+      <h2 class="section-title">Chi ci sarà</h2>
+      <div id="listaPartecipanti" class="partecipanti-list">
+        <p class="empty-msg">Nessuna conferma ancora. Sii il primo!</p>
+      </div>
+      <p class="counter-msg">Totale partecipanti: <strong id="totalePartecipanti">0</strong></p>
+    </div>
+  </section>
+
+  <!-- SEZIONE FOTO -->
+  <section id="section-foto" class="content-section" style="display:none;">
+    <div class="card">
+      <h2 class="section-title">Carica le tue foto</h2>
+      <p class="section-subtitle">Condividi i tuoi scatti della serata. Le foto verranno salvate automaticamente su Google Drive.</p>
+
+      <form id="fotoForm" class="foto-form">
+        <div class="form-group">
+          <label for="fotoNome">Il tuo nome *</label>
+          <input type="text" id="fotoNome" name="fotoNome" placeholder="Nome e cognome" required />
+        </div>
+        <div class="form-group upload-area" id="uploadArea">
+          <input type="file" id="fotoFiles" name="fotoFiles" accept="image/*,video/*" multiple />
+          <label for="fotoFiles" class="upload-label">
+            <div class="upload-icon">📷</div>
+            <p>Clicca o trascina qui le tue foto</p>
+            <p class="upload-hint">JPG, PNG, HEIC, MP4 – max 50MB per file</p>
+          </label>
+          <div id="filePreview" class="file-preview"></div>
+        </div>
+        <button type="submit" class="btn-primary" id="uploadBtn">Carica su Google Drive</button>
+      </form>
+
+      <div id="uploadProgress" style="display:none;" class="progress-container">
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <p id="progressMsg">Caricamento in corso...</p>
+      </div>
+
+      <div id="uploadSuccess" class="success-message" style="display:none;">
+        <div class="success-icon">✅</div>
+        <h3>Foto caricate con successo!</h3>
+        <p>Le tue foto sono state salvate su Google Drive.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="section-title">Galleria della serata</h2>
+      <p class="section-subtitle">Le foto caricate da tutti gli ospiti appariranno qui.</p>
+      <div id="galleria" class="galleria-grid">
+        <p class="empty-msg">Nessuna foto ancora. Sii il primo a condividere!</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEZIONE LISTA REGALO -->
+  <section id="section-regalo" class="content-section" style="display:none;">
+    <div class="card">
+      <h2 class="section-title">Lista Regalo</h2>
+      <p class="section-subtitle">Se vuoi farmi un regalo, ecco qualche idea che ho selezionato per voi.</p>
+
+      <div id="listaRegalo" class="regalo-grid">
+        <!-- I regali verranno aggiunti qui -->
+        <div class="regalo-placeholder">
+          <div class="regalo-icon">🎁</div>
+          <p>La lista regalo sarà disponibile presto!</p>
+          <p class="regalo-hint">Nel frattempo, la cosa più bella è la tua presenza.</p>
+        </div>
+      </div>
+
+      <div class="regalo-note">
+        <p>Per qualsiasi informazione, contatta Paola direttamente.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-divider"><span class="diamond">✦</span></div>
+    <p class="footer-text">Con amore, <em>Paola Dato</em></p>
+    <p class="footer-date">3 Luglio 2026 – Hotel Plaza, Catania</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
